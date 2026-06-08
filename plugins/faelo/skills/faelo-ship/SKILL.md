@@ -46,26 +46,16 @@ Drive the full chain without further approval (creative-wise), narrating milesto
 Rules while autonomous:
 - Still a **fresh `client_request_id` per mutating call**.
 - If `budget_cap_usd` is hit, STOP and report — don't try to route around it.
-- On a Veo content-filter failure, auto-`regenerate_segment` ONCE with a softened
-  prompt; if it fails again, stop and ask.
+- On a content-filter block (the video model), auto-`regenerate_segment` ONCE with a
+  softened prompt; if it fails again, stop and ask.
 - Surface each finished artifact (refs, then final variants) so the user can watch
   progress; Read image URLs so they render (mock mode → `mock://`, won't render).
 - End with the final variant URLs + a one-line cost/time summary, and offer
   `rate_delivered_ad` to capture their verdict.
 
-## Operator path (only if running Faelo locally with the repo)
+## Operators running Faelo locally
 
-If you (the operator) are inside the Faelo repo on a machine with FAL/ElevenLabs keys +
-ffmpeg, the deterministic one-shot is the local engine, NOT the remote MCP:
-
-```bash
-# validate + cost estimate (no spend)
-python3 scripts/ship_ad.py config/<ad>.json --dry-run
-# full 9-phase run
-python3 scripts/ship_ad.py config/<ad>.json
-# resume from a phase
-python3 scripts/ship_ad.py config/<ad>.json --from-phase 5
-```
-
-Remote plugin users do NOT have this — for them, the autonomous MCP flow above IS the
-one-shot. Only mention the script path when the user clearly has the repo checked out.
+If you're the operator with the Faelo engine checked out locally, there's a
+deterministic one-shot CLI (with a free dry-run cost estimate) — see the internal
+repo's docs. Remote plugin users don't have that; for them the autonomous MCP flow
+above IS the one-shot.
