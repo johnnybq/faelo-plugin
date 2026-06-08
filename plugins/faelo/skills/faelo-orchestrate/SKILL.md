@@ -26,10 +26,10 @@ to the user and getting approval before money is spent.
 2. **Cheap before expensive.** Iterate on REFERENCE IMAGES (cents each) until the user
    loves the storyboard, THEN render video (~$6-8 for a full ad). Never render
    clips before the storyboard is committed.
-3. **Gate spend out loud.** Before any expensive call (`generate_clips_batch`,
-   `render_shot`, `generate_variants`, `commit_final`), state the estimated cost and
-   ask the user to confirm. The Claude Code permission prompt is the hard gate — do
-   not pre-approve it for the user.
+3. **Gate spend out loud.** Before any expensive call (`render_shot`,
+   `music_generate`, `composite_variant`), state the estimated cost (~$0.5/shot for
+   video) and ask the user to confirm. The Claude Code permission prompt is the hard
+   gate — do not pre-approve it for the user.
 4. **Show, don't tell.** After refs land, Read the returned image URLs/paths so the
    user actually SEES the storyboard. (In mock mode URLs are `mock://…` and won't
    render — say so.)
@@ -95,17 +95,20 @@ Drive these in order. Each tool advances project state; don't skip ahead.
 - `define_character` / `assign_character_to_shot` for a consistent on-camera presenter.
 - `commit_storyboard` ONLY when the user loves all pinned refs → unlocks video.
 
-**RENDER — the expensive step (GATE FIRST)**
-- State the cost estimate, get explicit confirmation, THEN `generate_clips_batch`
-  (all shots). For one-shot QA first, `preview_clip` a single shot.
-  `regenerate_segment` to redo one shot (e.g. content-filter retry — soften the prompt).
-- Or the render-cascade path: `render_shot` per shot + `music_generate` /
-  `music_generate_with_arc` for the soundtrack.
+**RENDER — the expensive step (GATE FIRST). Use the per-shot CASCADE.**
+- State the cost estimate, get explicit confirmation, THEN render shot-by-shot:
+  `render_shot` for each `shot_index` (real video, ~$0.5/shot), then
+  `music_generate` (or `music_generate_with_arc`) for the soundtrack. This is the
+  WORKING render path — it reads the pinned refs directly and renders each shot.
+- ⚠️ **Avoid `generate_clips_batch`** for now — its ad_pipeline config-translation
+  layer is unbuilt, so it silently renders 0 clips ($0, no video). Use the cascade.
+- Re-`render_shot` (or `regenerate_segment`) to redo one shot — e.g. on a
+  content-filter block, soften the prompt and re-render just that shot.
 
-**ASSEMBLE + EXPORT**
-- `assemble_rough_cut` → `apply_polish` (color/audio mix, brand pills) →
-  `generate_cta_card` → `preview_captions` → `generate_variants` (A/B/C) →
-  `commit_final` (or `composite_variant` + `export_master` on the cascade path).
+**ASSEMBLE + EXPORT (cascade)**
+- `composite_variant` — stitch the rendered shots + music into the master MP4.
+- `export_master` — publish 9:16 (+ 1:1 + 16:9); returns the final signed URLs.
+  Read them so the user sees the finished ad.
 - `qa_delivered_ad` / `aesthetic_check` to score the result; `rate_delivered_ad` to
   record the user's verdict (feeds the learning loop).
 
@@ -118,8 +121,8 @@ Drive these in order. Each tool advances project state; don't skip ahead.
   prompt rather than retrying verbatim.
 - **Shots > 8s** must be multi-clip (the engine xfades them) — don't expect one
   monolithic long clip.
-- **Cost reality:** typical ad $5-30, target ~$12. A full `generate_clips_batch` is
-  the cost cliff — that's the moment to confirm.
+- **Cost reality:** a finished short reel is ~$2-3 (≈$0.5/shot video + ~$0.17 music);
+  longer ads more. The `render_shot` pass is the cost cliff — confirm before it.
 
 ## Tone
 

@@ -38,10 +38,11 @@ I'll pause for real only on the paid render and on errors."
 Drive the full chain without further approval (creative-wise), narrating milestones:
 
 `ingest_*` → `suggest_archetype`/`draft_plan`/`commit_plan` → `draft_script`/
-`approve_script` → `generate_ref_batch` (auto-`pin_ref` the best of each
-`regenerate_ref_triplet` if quality is borderline) → `commit_storyboard` →
-`generate_clips_batch` → `assemble_rough_cut`/`apply_polish`/`generate_cta_card`/
-`generate_variants` → `commit_final` → `qa_delivered_ad`.
+`approve_script` → `generate_ref_batch` (auto-pins one ref per shot) →
+`commit_storyboard` → **cascade render:** `render_shot` for EACH shot_index →
+`music_generate` → `composite_variant` → `export_master` → `qa_delivered_ad`.
+(Do NOT use `generate_clips_batch` — its config translation is unbuilt and it
+silently renders nothing.)
 
 Rules while autonomous:
 - Still a **fresh `client_request_id` per mutating call**.
