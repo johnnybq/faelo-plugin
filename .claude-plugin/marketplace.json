@@ -1,0 +1,16 @@
+{
+  "name": "faelo",
+  "owner": {
+    "name": "Faelo",
+    "email": "team@faelo.app"
+  },
+  "description": "Faelo plugins for Claude Code — drive the Faelo ad-creation pipeline headlessly, with Claude as the orchestrator. Access is per-user key-gated.",
+  "plugins": [
+    {
+      "name": "faelo",
+      "source": "./plugins/faelo",
+      "description": "Turn a brief into polished multi-variant video ads from inside Claude Code. Connects to the remote Faelo MCP server with your personal key; Claude orchestrates the full storyboard-first pipeline (ingest → plan → script → refs → render → assemble → export).",
+      "version": "0.1.0"
+    }
+  ]
+}

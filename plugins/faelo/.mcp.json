@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "faelo": {
+      "type": "http",
+      "url": "https://mcp.faelo.app/mcp",
+      "headers": {
+        "Authorization": "Bearer ${user_config.faelo_api_key}"
+      }
+    }
+  }
+}

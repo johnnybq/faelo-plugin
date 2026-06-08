@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__faelo__generate_clips_batch|mcp__faelo__render_shot|mcp__faelo__generate_variants|mcp__faelo__commit_final|mcp__faelo__music_generate|mcp__faelo__music_generate_with_arc",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}\"/hooks/cost_guard.sh"
+          }
+        ]
+      }
+    ]
+  }
+}

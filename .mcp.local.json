@@ -1,0 +1,13 @@
+{
+  "_comment": "LOCAL DEV ONLY — copy to the Reelforge repo root as `.mcp.json` to drive Faelo over a local stdio server (no remote, no key; falls back to a 'dev' account). Requires .venv + the DB tunnel (make tunnel-bg). REELFORGE_MOCK_PROVIDERS=1 runs the whole pipeline at $0. Remote users use plugins/faelo/.mcp.json instead.",
+  "mcpServers": {
+    "faelo": {
+      "command": "${CLAUDE_PROJECT_DIR}/.venv/bin/reelforge-mcp",
+      "args": ["--transport", "stdio"],
+      "env": {
+        "REELFORGE_ENV": "dev",
+        "REELFORGE_MOCK_PROVIDERS": "1"
+      }
+    }
+  }
+}

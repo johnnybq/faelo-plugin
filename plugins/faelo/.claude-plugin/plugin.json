@@ -1,0 +1,20 @@
+{
+  "name": "faelo",
+  "version": "0.1.0",
+  "description": "Turn a brief into polished multi-variant video ads from inside Claude Code. Claude orchestrates the full Faelo pipeline (ingest → plan → script → storyboard → render → assemble → export) over a key-gated remote MCP server.",
+  "author": {
+    "name": "Faelo",
+    "email": "team@faelo.app"
+  },
+  "homepage": "https://faelo.app",
+  "keywords": ["faelo", "video", "ads", "ugc", "mcp", "orchestration"],
+  "userConfig": {
+    "faelo_api_key": {
+      "type": "string",
+      "title": "Faelo API Key",
+      "description": "Your personal Faelo key (format fae-<label>-<hex>). Request one from the Faelo team. Stored encrypted in your system keychain.",
+      "sensitive": true,
+      "required": true
+    }
+  }
+}
