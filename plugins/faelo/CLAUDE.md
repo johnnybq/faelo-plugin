@@ -9,8 +9,10 @@ Faelo MCP tools (`mcp__faelo__*`).
 
 1. Call `mcp__faelo__whoami` to confirm the key works and see the credit balance.
    - Auth error / no `mcp__faelo__*` tools? → run the `faelo-doctor` skill.
-2. To make an ad, use the **`faelo-orchestrate`** skill (storyboard-first, iterative).
-   To ship one autonomously in a single pass, use **`faelo-ship`**.
+2. To make an ad from scratch (AI-generated shots), use the **`faelo-orchestrate`** skill
+   (storyboard-first, iterative). To ship one autonomously in a single pass, use
+   **`faelo-ship`**. To cut an ad from the user's OWN footage (Kinescope course videos,
+   webinars, recordings — no AI generation, much cheaper), use **`faelo-footage`**.
 
 ## Non-negotiable rules
 
@@ -27,8 +29,9 @@ Faelo MCP tools (`mcp__faelo__*`).
 
 ## Slash commands
 
-- `/faelo:new <brief|url>` — start a new ad (storyboard-first)
+- `/faelo:new <brief|url>` — start a new ad (storyboard-first, AI-generated)
 - `/faelo:ship <brief|url>` — one-shot autonomous build
+- `/faelo:footage <key|video links>` — cut an ad from the user's own Kinescope footage
 - `/faelo:status` — account + current project state
 - `/faelo:render` — gate + render the committed storyboard
 - `/faelo:whoami` — show your Faelo account + balance
