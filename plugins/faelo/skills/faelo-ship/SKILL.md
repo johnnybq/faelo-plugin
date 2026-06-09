@@ -39,10 +39,12 @@ Drive the full chain without further approval (creative-wise), narrating milesto
 
 `ingest_*` → `suggest_archetype`/`draft_plan`/`commit_plan` → `draft_script`/
 `approve_script` → `generate_ref_batch` (auto-pins one ref per shot) →
-`commit_storyboard` → **cascade render:** `render_shot` for EACH shot_index →
-`music_generate` → `composite_variant` → `export_master` → `qa_delivered_ad`.
-(Do NOT use `generate_clips_batch` — its config translation is unbuilt and it
-silently renders nothing.)
+`commit_storyboard` → **render:** `generate_clips_batch` (ONE call → complete ad:
+per-shot Veo + voiceover + lipsync + captions + CTA; `committed → assembled`) →
+`publish_clips_batch_final` (`assembled → shipped`; returns `meta.final_url`) →
+`qa_delivered_ad`. Hand the user `meta.final_url`.
+(Do NOT deliver via the bare cascade `render_shot`×N → `composite_variant` — that's
+silent video + music only: no VO, no lipsync, no captions, no CTA.)
 
 Rules while autonomous:
 - Still a **fresh `client_request_id` per mutating call**.
@@ -51,8 +53,8 @@ Rules while autonomous:
   softened prompt; if it fails again, stop and ask.
 - Surface each finished artifact (refs, then final variants) so the user can watch
   progress; Read image URLs so they render (mock mode → `mock://`, won't render).
-- End with the final variant URLs + a one-line cost/time summary, and offer
-  `rate_delivered_ad` to capture their verdict.
+- End with the final ad URL (`publish_clips_batch_final` → `meta.final_url`) + a
+  one-line cost/time summary, and offer `rate_delivered_ad` to capture their verdict.
 
 ## Operators running Faelo locally
 
